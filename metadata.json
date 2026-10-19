@@ -1,0 +1,29 @@
+{
+  "title": "phicomm N1 飞牛os蓝牙驱动",
+  "device": "Phicomm N1 / Amlogic S905D (GXL)",
+  "system": "fnOS / Debian 12",
+  "kernel": "6.18.18-trim",
+  "validated_at": "2026-10-19T22:22:04+08:00",
+  "scope": "Device-tree Bluetooth enablement using existing kernel drivers",
+  "correct_gpio": {
+    "name": "GPIOX_17",
+    "decimal": 96,
+    "hex": "0x60"
+  },
+  "incorrect_gpio": {
+    "decimal": 27,
+    "actual_name": "BOOT_1"
+  },
+  "test_result": {
+    "hci_state": "UP RUNNING",
+    "scan_devices": 7,
+    "rx_errors": 0,
+    "tx_errors": 0
+  },
+  "not_tested": [
+    "headset pairing",
+    "remote pairing",
+    "audio playback",
+    "HFP microphone"
+  ]
+}
