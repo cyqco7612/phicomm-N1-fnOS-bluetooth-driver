@@ -4,7 +4,7 @@
   "system": "fnOS / Debian 12",
   "kernel": "6.18.18-trim",
   "validated_at": "2026-10-19T22:22:04+08:00",
-  "scope": "Device-tree Bluetooth enablement using existing kernel drivers",
+  "scope": "Device-tree Bluetooth enablement, headset connection and persistent user audio service",
   "correct_gpio": {
     "name": "GPIOX_17",
     "decimal": 96,
@@ -20,10 +20,19 @@
     "rx_errors": 0,
     "tx_errors": 0
   },
+  "process_document": "docs/repair-process.md",
+  "latest_verification_at": "2026-10-19T22:46:07.550334+08:00",
+  "headset": {
+    "name": "OpenRun by Shokz",
+    "profile": "a2dp_sink",
+    "connected_at_verification": true,
+    "silent_audio_transport_test": true,
+    "audio_service_enabled": true,
+    "linger_enabled": true
+  },
   "not_tested": [
-    "headset pairing",
     "remote pairing",
-    "audio playback",
+    "audible playback",
     "HFP microphone"
   ]
 }

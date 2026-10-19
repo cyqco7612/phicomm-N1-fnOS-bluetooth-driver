@@ -12,7 +12,11 @@
 - hci0：UP RUNNING；UART 收发错误均为 0。
 - 12 秒扫描发现 7 台周围蓝牙设备。
 - Wi-Fi、SSH 恢复正常。
-- 耳机/遥控器配对、音频及 HFP 麦克风未验证。
+- 随后完成 OpenRun by Shokz 的连接并设为默认 A2DP 输出，静音音频传输测试通过。
+- PulseAudio 用户音频服务已配置为持续运行及开机启动。
+- 遥控器、主观听音及 HFP 麦克风未验证。
+
+完整步骤、排查命令、故障证据、耳机连接与回滚方法见 **[完整修复过程](docs/repair-process.md)**。最后一次实机状态复核时间为 2026-10-19 22:46:07 +08:00。
 
 ## 根因
 
@@ -38,6 +42,8 @@
 | `reference/` | 实机内核配置和 GXL GPIO 定义 |
 | `scripts/` | 安装和回滚工具 |
 | `docs/` | 详细诊断及修复记录 |
+| `history/` | 实际修复脚本和耳机连接记录 |
+| `audio/` | PulseAudio 配置与用户级 systemd 服务快照 |
 | `SHA256SUMS` | 文件完整性校验清单 |
 
 ## 校验备份
@@ -57,7 +63,7 @@ sudo python3 scripts/install.py
 sudo systemctl reboot
 ```
 
-安装器将打印新的备份目录。重启后检查：
+安装器恢复板载蓝牙设备树；音频服务与耳机连接的配置见完整修复过程第 7–11 节。安装器将打印新的备份目录。重启后检查：
 
 ```sh
 sudo dmesg | grep -E 'Bluetooth: hci0|BCM4345'

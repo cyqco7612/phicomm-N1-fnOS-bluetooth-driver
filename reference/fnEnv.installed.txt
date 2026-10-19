@@ -1,0 +1,5 @@
+verbosity=1
+bootlogo=false
+console=both
+fdtfile=amlogic/meson-gxl-s905d-phicomm-n1-codex-bt.dtb
+kernelfile=vmlinuz-6.18.18-trim

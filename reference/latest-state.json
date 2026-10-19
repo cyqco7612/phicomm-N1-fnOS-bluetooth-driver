@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-10-19T22:46:07.550334+08:00",
+  "kernel": {
+    "status": 0,
+    "stdout": "6.18.18-trim",
+    "stderr": ""
+  },
+  "openrun": {
+    "status": 0,
+    "stdout": "\tName: OpenRun by Shokz\n\tPaired: yes\n\tBonded: yes\n\tTrusted: yes\n\tConnected: yes",
+    "stderr": ""
+  },
+  "default_sink": {
+    "status": 0,
+    "stdout": "bluez_sink.B8_84_11_35_F1_5E.a2dp_sink",
+    "stderr": ""
+  },
+  "audio_service_active": {
+    "status": 0,
+    "stdout": "active",
+    "stderr": ""
+  },
+  "audio_service_enabled": {
+    "status": 0,
+    "stdout": "enabled",
+    "stderr": ""
+  },
+  "linger": {
+    "status": 0,
+    "stdout": "Linger=yes",
+    "stderr": ""
+  },
+  "controller": {
+    "status": 0,
+    "stdout": "hci0:\tType: Primary  Bus: UART\n\tBD Address: 43:45:C0:00:63:B2  ACL MTU: 1021:8  SCO MTU: 64:1\n\tUP RUNNING \n\tRX bytes:24232 acl:240 sco:0 events:1263 errors:0\n\tTX bytes:731175 acl:959 sco:0 commands:613 errors:0",
+    "stderr": ""
+  },
+  "boot_config": "verbosity=1\nbootlogo=false\nconsole=both\nfdtfile=amlogic/meson-gxl-s905d-phicomm-n1-codex-bt.dtb\nkernelfile=vmlinuz-6.18.18-trim\n"
+}
