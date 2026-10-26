@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-26",
+  "device": "KT USB Audio",
+  "physical_button_observed": {"code": 164, "values": [1, 0], "device": "KTMicro KT USB Audio Consumer Control"},
+  "regression_tests_passed": 4,
+  "service_pid": 2793943,
+  "service_enabled": true,
+  "service_restarts_after_fix": 0,
+  "actual_microphone": "alsa_input.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.mono-fallback",
+  "actual_speaker": "alsa_output.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.analog-stereo",
+  "button_readable_by_service_group": true,
+  "physical_button_conversation_test": "passed",
+  "user_confirmation": "有提示音，也有正常回答",
+  "physical_volume_control_test": "passed",
+  "volume_user_confirmation": "能正常变大、变小",
+  "volume_keys": {"up": 115, "down": 114, "step_percentage_points": 5, "range": [0, 100]},
+  "volume_only_rollback": "/var/backups/codex-xiaozhi-usb-volume-20261026-165505/rollback.py",
+  "backup": "/var/backups/codex-xiaozhi-usb-20261026-160508"
+}

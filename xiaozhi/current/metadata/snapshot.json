@@ -1,0 +1,59 @@
+{
+  "snapshot": "N1-Xiaozhi-Suite-20261026-195901",
+  "created_local": "2026-10-26T19:59:08.799492",
+  "timezone": "Asia/Shanghai",
+  "architecture": "aarch64",
+  "app_root": "/vol1/py-xiaozhi",
+  "data_root": "/home/cyqco7612/.local/share/py-xiaozhi",
+  "service": "MainPID=4886\nNRestarts=1\nActiveState=active",
+  "xiaozhi_enabled": "enabled",
+  "gesture_enabled": "disabled",
+  "redacted_files": [
+    "vol1/py-xiaozhi/src/activation/ota.py",
+    "vol1/py-xiaozhi/src/utils/config_manager.py"
+  ],
+  "private_configuration_separate": true,
+  "excluded": [
+    "application logs",
+    "downloaded audio cache",
+    "SSH private keys",
+    "PulseAudio cookies",
+    ".git history",
+    "__pycache__"
+  ],
+  "actual_microphones": [
+    "alsa_input.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.mono-fallback"
+  ],
+  "actual_speakers": [
+    "alsa_output.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.analog-stereo"
+  ],
+  "audio_levels": [
+    {
+      "name": "alsa_input.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.mono-fallback",
+      "mute": false,
+      "volume": {
+        "mono": {
+          "value": 131072,
+          "value_percent": "200%",
+          "db": "18.06 dB"
+        }
+      }
+    },
+    {
+      "name": "alsa_output.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.analog-stereo",
+      "mute": false,
+      "volume": {
+        "front-left": {
+          "value": 3276,
+          "value_percent": "5%",
+          "db": "-78.07 dB"
+        },
+        "front-right": {
+          "value": 3276,
+          "value_percent": "5%",
+          "db": "-78.07 dB"
+        }
+      }
+    }
+  ]
+}

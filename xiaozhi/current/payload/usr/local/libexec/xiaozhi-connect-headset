@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+headset_mac=${1:?A Bluetooth headset address is required}
+if /usr/bin/bluetoothctl info "$headset_mac" | /usr/bin/grep -q 'Connected: yes'; then
+    exit 0
+fi
+exec /usr/bin/timeout 20s /usr/bin/bluetoothctl --timeout 15 connect "$headset_mac"

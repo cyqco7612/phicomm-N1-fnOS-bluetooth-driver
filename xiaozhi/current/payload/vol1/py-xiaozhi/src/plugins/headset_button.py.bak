@@ -1,0 +1,188 @@
+"""Wake a headless assistant from the configured Bluetooth headset button."""
+import asyncio
+import contextlib
+import os
+import struct
+import sys
+import time
+from pathlib import Path
+
+from src.constants.constants import AbortReason, ListeningMode
+from src.logging import get_logger
+from src.plugins.base import Plugin
+
+logger = get_logger()
+INPUT_EVENT = struct.Struct('@llHHi')
+# BlueZ maps AVRCP play/pause to KEY_PLAYCD and KEY_PAUSECD.
+WAKE_KEYS = frozenset((200, 201))
+
+
+class HeadsetButtonPlugin(Plugin):
+    name = 'headset_button'
+    priority = 35
+    requires = ['audio']
+
+    def __init__(self):
+        super().__init__()
+        self._loop = None
+        self._watcher = None
+        self._activation = None
+        self._fd = None
+        self._path = None
+        self._identity = None
+        self._buffer = b''
+        self._sync_lost = False
+        self._last_press = float('-inf')
+        self._last_problem = None
+        self._device_name = os.getenv('XIAOZHI_HEADSET_BUTTON_NAME', 'OpenRun by Shokz (AVRCP)')
+        self._physical = os.getenv('XIAOZHI_HEADSET_BUTTON_PHYS', '')
+
+    async def start(self):
+        if sys.platform != 'linux' or os.getenv('XIAOZHI_HEADSET_BUTTON') != '1':
+            return
+        self._loop = asyncio.get_running_loop()
+        self._started = True
+        self._scan_device()
+        self._watcher = self._cmd.spawn(self._watch_devices(), 'headset_button_devices')
+        logger.info('Headset button wake enabled: %s', self._device_name)
+
+    async def _watch_devices(self):
+        while self._started:
+            await asyncio.sleep(2)
+            self._scan_device()
+
+    def _matches_device(self, entry):
+        try:
+            device = entry / 'device'
+            return ((device / 'name').read_text().strip() == self._device_name
+                    and (device / 'id/bustype').read_text().strip() == '0005'
+                    and (not self._physical
+                         or (device / 'phys').read_text().strip().lower() == self._physical.lower()))
+        except OSError:
+            return False
+
+    def _scan_device(self):
+        import fcntl
+
+        if self._fd is not None:
+            try:
+                current = os.stat(self._path)
+                if ((current.st_dev, current.st_ino, current.st_rdev) == self._identity
+                        and self._matches_device(Path('/sys/class/input') / self._path.name)):
+                    return
+            except OSError:
+                pass
+            self._close_device()
+
+        for entry in sorted(Path('/sys/class/input').glob('event*')):
+            if not self._matches_device(entry):
+                continue
+            path = Path('/dev/input') / entry.name
+            fd = None
+            try:
+                fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+                # Verify the opened fd too, so a hotplug race cannot select a different input.
+                name = bytearray(256)
+                fcntl.ioctl(fd, 0x81004506, name)  # EVIOCGNAME(256)
+                if name.split(b'\0', 1)[0].decode(errors='replace') != self._device_name:
+                    raise OSError('Input device changed while opening it')
+                physical = bytearray(256)
+                fcntl.ioctl(fd, 0x81004507, physical)  # EVIOCGPHYS(256)
+                if (self._physical and physical.split(b'\0', 1)[0].decode().lower()
+                        != self._physical.lower()):
+                    raise OSError('Input controller changed while opening it')
+                identity = os.fstat(fd)
+                self._loop.add_reader(fd, self._read_events)
+                self._fd, self._path = fd, path
+                self._identity = (identity.st_dev, identity.st_ino, identity.st_rdev)
+                self._buffer = b''
+                self._sync_lost = False
+                self._last_problem = None
+                logger.info('Headset button listening: %s', path)
+                return
+            except OSError as exc:
+                if fd is not None:
+                    os.close(fd)
+                problem = str(exc)
+                if problem != self._last_problem:
+                    logger.warning('Headset button unavailable: %s', problem)
+                    self._last_problem = problem
+
+    def _read_events(self):
+        try:
+            data = os.read(self._fd, INPUT_EVENT.size * 64)
+            if not data:
+                self._close_device()
+                return
+            self._consume_events(data)
+        except BlockingIOError:
+            return
+        except OSError as exc:
+            logger.info('Headset button disconnected: %s', exc)
+            self._close_device()
+
+    def _consume_events(self, data):
+        self._buffer += data
+        complete = len(self._buffer) // INPUT_EVENT.size * INPUT_EVENT.size
+        events, self._buffer = self._buffer[:complete], self._buffer[complete:]
+        for _, _, kind, code, value in INPUT_EVENT.iter_unpack(events):
+            if kind == 0 and code == 3:  # SYN_DROPPED: ignore until the next report.
+                self._sync_lost = True
+            if self._sync_lost:
+                if kind == 0 and code == 0:
+                    self._sync_lost = False
+                continue
+            # Only initial presses; releases, key repeats and volume keys are ignored.
+            if kind != 1 or value != 1 or code not in WAKE_KEYS:
+                continue
+            now = time.monotonic()
+            if now - self._last_press < 0.8:
+                continue
+            if self._activation is not None and not self._activation.done():
+                continue
+            self._last_press = now
+            logger.info('Headset button pressed: code=%d', code)
+            self._activation = self._cmd.spawn(self._activate(), 'headset_button_wake')
+
+    async def _activate(self):
+        try:
+            audio = self.get_dep('audio')
+            if not audio or not audio.codec:
+                return
+            if self._ctx.is_speaking():
+                await self._cmd.abort_speaking(AbortReason.USER_INTERRUPTION)
+                await audio.codec.clear_audio_queue()
+            if not self._ctx.is_listening() or not self._ctx.is_audio_channel_opened():
+                if not await self._cmd.connect_protocol():
+                    logger.warning('Headset button wake failed: protocol did not connect')
+                    return
+                mode = (ListeningMode.REALTIME
+                        if self._ctx.get_config().get_config('AEC_OPTIONS.ENABLED', True)
+                        else ListeningMode.AUTO_STOP)
+                await self._cmd.start_listening(mode)
+            if self._ctx.is_listening() and self._ctx.is_audio_channel_opened():
+                from src.utils.service_ready import play_chime
+                await play_chime(audio.codec)
+                logger.info('Headset button wake ready: listening')
+        except Exception:
+            logger.exception('Headset button wake failed')
+
+    def _close_device(self):
+        if self._fd is not None:
+            self._loop.remove_reader(self._fd)
+            os.close(self._fd)
+        self._fd = self._path = self._identity = None
+        self._buffer = b''
+        self._sync_lost = False
+
+    async def stop(self):
+        self._started = False
+        self._close_device()
+        for task in (self._watcher, self._activation):
+            if task is not None and not task.done():
+                task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
+
+    def register_resources(self, pool):
+        pool.register('headset_button', self.stop)

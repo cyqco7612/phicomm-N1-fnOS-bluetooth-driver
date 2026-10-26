@@ -1,0 +1,1 @@
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="OpenRun by Shokz (AVRCP)", ATTRS{id/bustype}=="0005", ATTRS{phys}=="43:45:c0:00:63:b2", GROUP="xiaozhi-button", MODE="0640"

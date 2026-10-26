@@ -1,0 +1,30 @@
+{
+  "label": "N1-Xiaozhi-Suite-20261026-195901",
+  "export_directory": "/home/cyqco7612/.cache/codex-n1-suite-20261026-195901",
+  "root_backup": "/var/backups/codex-n1-suite-20261026-195901",
+  "public_source_files": 299,
+  "python_packages": 61,
+  "source": "N1-Xiaozhi-Suite-20261026-195901-source.tar.gz",
+  "runtime": "N1-Xiaozhi-Suite-20261026-195901-arm64-runtime.tar.gz",
+  "private_config": "N1-Xiaozhi-Suite-20261026-195901-PRIVATE-CONFIG-NAS-ONLY.tar.gz",
+  "artifacts": {
+    "N1-Xiaozhi-Suite-20261026-195901-source.tar.gz": {
+      "bytes": 17355377,
+      "sha256": "fc7260aec3d1b765836a938b340412b3f6bc1d93c278070793c6cac500fefb85"
+    },
+    "N1-Xiaozhi-Suite-20261026-195901-arm64-runtime.tar.gz": {
+      "bytes": 121059630,
+      "sha256": "df47b60f060443e3b24c048cbb9baf3062aabd49d6ca1f868583e44c1fcb7e99"
+    },
+    "N1-Xiaozhi-Suite-20261026-195901-PRIVATE-CONFIG-NAS-ONLY.tar.gz": {
+      "bytes": 10992,
+      "sha256": "e4a82b36689cbc1d84965e64388c63b4d68c7df82ab561ec3c718251b12bfe94"
+    }
+  },
+  "actual_microphones": [
+    "alsa_input.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.mono-fallback"
+  ],
+  "actual_speakers": [
+    "alsa_output.usb-KTMicro_KT_USB_Audio_2021-06-07-0000-0000-0000--00.analog-stereo"
+  ]
+}

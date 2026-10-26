@@ -1,0 +1,8 @@
+pcm.btmic {
+    type pulse
+    device "bluez_source.B8_84_11_35_F1_5E.handsfree_head_unit"
+}
+pcm.btspeaker {
+    type pulse
+    device "bluez_sink.B8_84_11_35_F1_5E.handsfree_head_unit"
+}

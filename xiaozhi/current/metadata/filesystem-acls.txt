@@ -1,0 +1,42 @@
+# file: /vol1
+# owner: 0
+# group: 0
+user::rwx
+group::---
+other::---
+
+# file: /vol1/py-xiaozhi
+# owner: 0
+# group: 0
+user::rwx
+group::rwx
+other::---
+
+# file: /vol1/py-xiaozhi/.venv
+# owner: 0
+# group: 0
+user::rwx
+group::r-x
+other::r-x
+
+# file: /home/admin
+# owner: 1000
+# group: 1001
+user::rwx
+group::---
+other::---
+
+# file: /home/cyqco7612
+# owner: 1000
+# group: 1001
+user::rwx
+group::r-x
+other::r-x
+
+# file: /home/cyqco7612/.local/share/py-xiaozhi
+# owner: 1000
+# group: 1001
+user::rwx
+group::r-x
+other::r-x
+

@@ -1,5 +1,18 @@
 # phicomm N1 飞牛os蓝牙驱动
 
+## 2026-10-26：整套小智程序备份
+
+新增 **[当前程序、模型、配置和恢复说明](xiaozhi/current/README.md)**，以及 **[修复与实测记录](xiaozhi/repair-records/)**。
+
+当前 N1 使用 KT USB 声卡有线耳麦：接听键唤醒，音量键调节小智回复与音乐，语音唤醒保留，开机不等待蓝牙耳机。
+
+包含 ARM64 Python 环境的 **[完整运行包（私有 Release）](https://github.com/cyqco7612/phicomm-N1-fnOS-bluetooth-driver/releases/tag/xiaozhi-suite-20261026-195901)** 可在同平台恢复。官方绑定配置仅存于 UN68U 的受限私有配置包，没有上传 GitHub；SSH 私钥、运行日志和音乐缓存不在本备份内。
+
+本次源码快照、完整运行包、文件哈希和恢复文档位于 UN68U：`/vol1/1000/codex/N1-Xiaozhi-Suite-20261026-195901/`。
+
+下面保留 2026-10-19 的原始蓝牙驱动修复备份说明。
+
+
 斐讯 N1（S905D / GXL）在飞牛 fnOS、Debian 12、`6.18.18-trim` 内核上的板载 AP6255 / BCM4345C0 蓝牙修复备份。
 
 本包修复设备树配置，使用系统现有的 `hci_uart` / `btbcm` 驱动。不是另行编写的内核蓝牙驱动。

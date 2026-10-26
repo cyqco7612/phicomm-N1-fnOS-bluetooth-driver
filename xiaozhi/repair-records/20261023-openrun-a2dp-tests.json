@@ -1,0 +1,28 @@
+{
+  "enter_a2dp": {
+    "profile": "a2dp_sink",
+    "source": "xiaozhi_profile_silence.monitor",
+    "sink": "bluez_sink.B8_84_11_35_F1_5E.a2dp_sink",
+    "streams_active": true,
+    "music_playing": true,
+    "watchdog_healthy": true
+  },
+  "a2dp_microphone_guard": true,
+  "return_hfp": {
+    "profile": "handsfree_head_unit",
+    "source": "bluez_source.B8_84_11_35_F1_5E.handsfree_head_unit",
+    "sink": "bluez_sink.B8_84_11_35_F1_5E.handsfree_head_unit",
+    "streams_active": true,
+    "music_playing": true,
+    "watchdog_healthy": true
+  },
+  "rollback_hfp": {
+    "profile": "handsfree_head_unit",
+    "source": "bluez_source.B8_84_11_35_F1_5E.handsfree_head_unit",
+    "sink": "bluez_sink.B8_84_11_35_F1_5E.handsfree_head_unit",
+    "streams_active": true,
+    "music_playing": true,
+    "watchdog_healthy": true
+  },
+  "passed": true
+}

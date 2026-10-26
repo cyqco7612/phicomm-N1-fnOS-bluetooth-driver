@@ -1,0 +1,1 @@
+SUBSYSTEM=="sound", KERNEL=="controlC*|pcmC*D*[cp]", ATTRS{idVendor}=="001f", ATTRS{idProduct}=="0b23", ATTRS{serial}=="20241228172028", RUN+="/usr/bin/setfacl -m u:1000:rw $env{DEVNAME}"

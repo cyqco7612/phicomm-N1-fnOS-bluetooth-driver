@@ -1,0 +1,40 @@
+[Unit]
+Description=Xiaozhi AI voice assistant on Phicomm N1
+Wants=network-online.target
+Requires=bluetooth.service user@1000.service
+After=network-online.target bluetooth.service user@1000.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=cyqco7612
+Group=Users
+WorkingDirectory=/vol1/py-xiaozhi
+Environment=HOME=/home/cyqco7612
+Environment=XIAOZHI_DATA_DIR=/home/cyqco7612/.local/share/py-xiaozhi
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+Environment=PULSE_SOURCE=bluez_source.B8_84_11_35_F1_5E.handsfree_head_unit
+Environment=PULSE_SINK=bluez_sink.B8_84_11_35_F1_5E.handsfree_head_unit
+Environment=PYTHONUNBUFFERED=1
+Environment=XIAOZHI_READY_CHIME=1
+Environment=XIAOZHI_REQUIRE_HEADSET=1
+ExecStartPre=/usr/bin/rm -f /run/user/1000/xiaozhi-ready.json
+ExecStartPre=+/usr/local/libexec/xiaozhi-connect-headset B8:84:11:35:F1:5E
+ExecStartPre=/usr/bin/pactl set-card-profile bluez_card.B8_84_11_35_F1_5E handsfree_head_unit
+ExecStartPre=/usr/bin/pactl set-default-source bluez_source.B8_84_11_35_F1_5E.handsfree_head_unit
+ExecStartPre=/usr/bin/pactl set-default-sink bluez_sink.B8_84_11_35_F1_5E.handsfree_head_unit
+ExecStartPre=/usr/bin/pactl set-source-mute bluez_source.B8_84_11_35_F1_5E.handsfree_head_unit 0
+ExecStart=/vol1/py-xiaozhi/.venv/bin/python /vol1/py-xiaozhi/main.py --mode cli --protocol websocket
+Restart=always
+RestartSec=8
+TimeoutStartSec=180
+TimeoutStopSec=20
+KillSignal=SIGINT
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

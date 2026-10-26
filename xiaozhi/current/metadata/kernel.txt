@@ -1,0 +1,1 @@
+Linux N1 6.18.18-trim #652 SMP PREEMPT Wed May 20 11:02:21 UTC 2026 aarch64 GNU/Linux

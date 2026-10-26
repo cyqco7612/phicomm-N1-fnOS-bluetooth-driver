@@ -1,0 +1,10 @@
+{
+  "id": "n1_tools",
+  "api_version": 1,
+  "entry": "plugin:register",
+  "runtime": "python-inprocess",
+  "enabled_by_default": true,
+  "tool_name_prefix": "n1_tools.",
+  "platforms": ["linux-arm64"],
+  "python_abi": "cp311"
+}
